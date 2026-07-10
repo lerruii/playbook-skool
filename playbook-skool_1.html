@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playbook Maestro — Lanzamiento del Skool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Sora:wght@400;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F3F4F6; --card:#FFFFFF; --ink:#14161F; --slate:#5A6170;
+  --red:#E0281E; --red-soft:#FDECEB; --mint:#0E7C5B; --mint-soft:#E7F4EF;
+  --line:#E2E4EA; --ink-soft:#EEEFF3;
+  --disp:'Archivo',sans-serif; --body:'Sora',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+#scrub{position:fixed;top:0;left:0;height:4px;width:0%;background:var(--red);z-index:100}
+#scrub::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+
+.wrap{max-width:940px;margin:0 auto;padding:0 20px}
+
+header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:600}
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(30px,6vw,52px);line-height:1.04;letter-spacing:-.02em;margin:14px 0 12px}
+h1 .thin{color:var(--slate);font-weight:600}
+.sub{color:var(--slate);max-width:640px;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font-family:var(--mono);font-size:11px;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--slate)}
+
+nav{position:sticky;top:0;background:rgba(243,244,246,.92);backdrop-filter:blur(8px);z-index:50;border-bottom:1px solid var(--line)}
+nav .rail{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:940px;margin:0 auto;scrollbar-width:none}
+nav .rail::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:500;color:var(--slate);text-decoration:none;padding:6px 11px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+nav a.on{color:var(--red);border-color:var(--red);background:var(--red-soft)}
+nav a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+section{padding:52px 0 12px;scroll-margin-top:64px}
+.chap{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.tc{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--red);letter-spacing:.1em}
+.chap-line{flex:1;height:1px;background:var(--line)}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(22px,4vw,30px);letter-spacing:-.01em;margin-bottom:8px}
+.lede{color:var(--slate);max-width:660px;margin-bottom:24px}
+h3{font-family:var(--disp);font-weight:800;font-size:16px;margin-bottom:8px}
+h4{font-family:var(--mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--slate);margin:14px 0 8px}
+h4:first-child{margin-top:0}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card.red{border-top:3px solid var(--red)}
+.card.mint{border-top:3px solid var(--mint)}
+.card p{color:var(--slate);font-size:14px}
+.card ul{list-style:none;margin-top:8px}
+.card li{font-size:14px;color:var(--slate);padding:5px 0 5px 18px;position:relative}
+.card li::before{content:"▸";position:absolute;left:0;color:var(--red);font-size:11px;top:8px}
+.card li b,.card p b{color:var(--ink)}
+
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+.tag.r{background:var(--red-soft);color:var(--red)}
+.tag.m{background:var(--mint-soft);color:var(--mint)}
+.tag.k{background:var(--ink-soft);color:var(--slate)}
+
+.promise{background:var(--ink);color:#fff;border-radius:16px;padding:30px 26px;margin:20px 0}
+.promise .kicker{color:#FF6B61}
+.promise p.big{font-family:var(--disp);font-weight:800;font-size:clamp(19px,3.4vw,26px);line-height:1.3;margin-top:10px}
+.promise p.big em{color:#FF6B61;font-style:normal}
+.promise .note{color:#9CA1B0;font-size:13px;margin-top:12px}
+
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+.tbl th{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);text-align:left;padding:12px 14px;background:var(--ink-soft);font-weight:600}
+.tbl td{padding:12px 14px;border-top:1px solid var(--line);color:var(--slate);vertical-align:top}
+.tbl td b{color:var(--ink)}
+.tbl-scroll{overflow-x:auto;border-radius:14px}
+.tbl-scroll .tbl{min-width:600px}
+td.ok{color:var(--mint);font-weight:700} td.warn{color:#B7791F;font-weight:700} td.bad{color:var(--red);font-weight:700}
+
+/* Desplegables (lecciones, emails, agendas) */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary .num{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--red);flex:0 0 auto}
+summary .t{font-family:var(--disp);font-weight:800;font-size:14.5px;flex:1}
+summary .who{font-family:var(--mono);font-size:10px;color:var(--slate);background:var(--ink-soft);padding:3px 8px;border-radius:4px;flex:0 0 auto}
+summary::after{content:"+";font-family:var(--mono);color:var(--slate);font-size:16px;flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 18px 16px;border-top:1px solid var(--line)}
+details .inner p{color:var(--slate);font-size:14px;padding-top:12px}
+details .inner ul{list-style:none;padding-top:10px}
+details .inner li{font-size:13.5px;color:var(--slate);padding:4px 0 4px 18px;position:relative}
+details .inner li::before{content:"▸";position:absolute;left:0;color:var(--red);font-size:11px;top:7px}
+details .inner li b{color:var(--ink)}
+
+/* Guion / copy literal */
+.script{background:var(--ink-soft);border-left:3px solid var(--slate);border-radius:0 10px 10px 0;padding:14px 16px;margin:10px 0;font-size:13.5px;color:var(--ink);font-style:italic}
+.script .lbl{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:6px;font-style:normal}
+
+.funnel-stage{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.funnel-stage:first-of-type{border-top:none}
+.fs-label{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--red);letter-spacing:.08em}
+.fs-label small{display:block;color:var(--slate);font-weight:500;margin-top:4px;letter-spacing:0;text-transform:none}
+@media(max-width:560px){.funnel-stage{grid-template-columns:1fr;gap:8px}}
+
+.phase{display:grid;grid-template-columns:92px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.phase::before{content:"";position:absolute;left:104px;top:6px;bottom:0;width:2px;background:var(--line)}
+.phase:last-child::before{display:none}
+.phase .wk{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--red);padding-top:2px}
+.phase .dot{position:absolute;left:99px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.phase .body{padding-left:26px}
+@media(max-width:560px){
+  .phase{grid-template-columns:1fr;gap:6px;padding-left:26px}
+  .phase::before{left:6px;top:8px}
+  .phase .dot{left:1px;top:6px}
+  .phase .wk{padding-left:0}
+  .phase .body{padding-left:0}
+}
+
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi .n{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:-.02em}
+.kpi .n.r{color:var(--red)} .kpi .n.m{color:var(--mint)}
+.kpi .l{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--slate);margin-top:4px}
+
+.callout{border-left:3px solid var(--red);background:var(--red-soft);border-radius:0 12px 12px 0;padding:16px 18px;margin:18px 0;font-size:14px;color:#7A2520}
+.callout b{color:var(--red)}
+.callout.ok{border-color:var(--mint);background:var(--mint-soft);color:#0B5C44}
+.callout.ok b{color:var(--mint)}
+
+footer{padding:44px 0 60px;color:var(--slate);font-size:13px;border-top:1px solid var(--line);margin-top:52px}
+footer .kicker{display:block;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div id="scrub" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <span class="kicker">Documento interno · Confidencial · Julio 2026 · v2 expandida</span>
+    <h1>Playbook maestro<br><span class="thin">Comunidad Skool</span></h1>
+    <p class="sub">Versión de consultoría completa: avatar, propuesta, oferta lección por lección, precios con matemática, embudo con guiones y copy, plan de lanzamiento con tareas por persona, y el recorrido día a día del miembro.</p>
+    <div class="meta">
+      <span>LERRUII · MONETIZACIÓN</span>
+      <span>BINGUS · ESTRATEGIA</span>
+      <span>JOHAN · EDICIÓN</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Capítulos">
+  <div class="rail">
+    <a href="#resumen">00 Resumen</a>
+    <a href="#equipo">01 Equipo</a>
+    <a href="#avatar">02 Cliente</a>
+    <a href="#propuesta">03 Propuesta</a>
+    <a href="#oferta">04 Oferta</a>
+    <a href="#precio">05 Precio</a>
+    <a href="#embudo">06 Embudo</a>
+    <a href="#contenido">07 Contenido</a>
+    <a href="#lanzamiento">08 Lanzamiento</a>
+    <a href="#onboarding">09 Onboarding</a>
+    <a href="#kpis">10 KPIs</a>
+    <a href="#riesgos">11 Riesgos</a>
+    <a href="#decisiones">12 Decisiones</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<!-- 00 RESUMEN -->
+<section id="resumen">
+  <div class="chap"><span class="tc">CAP. 00 · 00:00</span><span class="chap-line"></span></div>
+  <h2>Resumen ejecutivo</h2>
+  <p class="lede">La tesis, los números objetivo y cómo leer este documento.</p>
+  <div class="promise">
+    <span class="kicker">La tesis</span>
+    <p class="big">Una comunidad de pago en Skool que lleva a hispanohablantes de <em>cero a su primer canal monetizado</em>, guiados por un equipo que ya monetizó canales propios y trabajó con creadores top del Perú.</p>
+    <p class="note">La ventaja no es "saber de YouTube": es cubrir el pipeline completo (estrategia → guion → edición → monetización) con un especialista con casos reales en cada eslabón.</p>
+  </div>
+  <div class="grid g3">
+    <div class="kpi"><div class="n r">50</div><div class="l">Fundadores · Semana 5</div></div>
+    <div class="kpi"><div class="n">$1.450</div><div class="l">MRR al cerrar fundadores</div></div>
+    <div class="kpi"><div class="n m">$3.400</div><div class="l">MRR meta · Mes 6</div></div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h4>Cómo usar este documento</h4>
+    <ul>
+      <li><b>Caps. 00-05:</b> qué vamos a vender y a quién. Se leen completos antes de la primera reunión.</li>
+      <li><b>Caps. 06-09:</b> cómo lo vamos a vender y entregar. Contienen guiones, copy y agendas listas para usar o adaptar.</li>
+      <li><b>Caps. 10-12:</b> cómo lo medimos, qué puede salir mal y qué falta decidir. El cap. 12 es la agenda de la próxima reunión.</li>
+      <li>Los bloques desplegables (+) contienen el detalle fino: lecciones, emails, agendas minuto a minuto.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 01 EQUIPO -->
+<section id="equipo">
+  <div class="chap"><span class="tc">CAP. 01 · 03:00</span><span class="chap-line"></span></div>
+  <h2>El equipo: roles, horas y entregables</h2>
+  <p class="lede">Cada uno es dueño de un eslabón. La tabla de abajo es el contrato operativo: si algo no tiene dueño, no existe.</p>
+  <div class="grid g3">
+    <div class="card red">
+      <span class="tag r">Monetización y nichos</span>
+      <h3>Lerruii</h3>
+      <p>Monetizó 2 canales de finanzas (2023) y 2 de Reddit (2024). Apoyó la transición de canales de desarrollo y trading.</p>
+      <ul>
+        <li><b>Arquetipo de venta:</b> "yo ya hice exactamente lo que te voy a enseñar" — la prueba de resultados.</li>
+        <li><b>Dueño de:</b> M1 y M6 del classroom, base de nichos, métrica de monetizaciones de miembros.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <span class="tag r">Estrategia y storytelling</span>
+      <h3>Bingus</h3>
+      <p>Estratega de YouTube desde 2018. Ha trabajado con mishu, AntoniCraft, Duxo, Aquino y ElZein. Actual estratega de GaboDunn.</p>
+      <ul>
+        <li><b>Arquetipo de venta:</b> la autoridad — nombres reconocibles del YouTube peruano.</li>
+        <li><b>Dueño de:</b> M2 y M3, cara del VSL, llamada de los martes, mensaje de marca.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <span class="tag r">Edición y retención</span>
+      <h3>Johan</h3>
+      <p>Editor de El Pelao y GaboDunn. Co-dueño del canal de terror junto a Bingus.</p>
+      <ul>
+        <li><b>Arquetipo de venta:</b> la habilidad técnica que más frena a los novatos, resuelta.</li>
+        <li><b>Dueño de:</b> M4, bóveda de presets, taller mensual, volumen de Shorts/TikTok.</li>
+      </ul>
+    </div>
+  </div>
+  <h4>Matriz operativa semanal (estimación para validar en la reunión)</h4>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Persona</th><th>Horas/sem fase pre-lanzamiento</th><th>Horas/sem en operación</th><th>Entregables recurrentes</th></tr>
+    <tr><td><b>Bingus</b></td><td>8-10 h (grabar M2-M3, VSL, contenido)</td><td>6-8 h</td><td>Llamada martes · 1 video largo/sem · revisión de mensaje</td></tr>
+    <tr><td><b>Lerruii</b></td><td>8-10 h (grabar M1, M6, base de nichos)</td><td>5-7 h</td><td>Auditoría jueves (alterna) · 1 video/2 sem · emails</td></tr>
+    <tr><td><b>Johan</b></td><td>10-12 h (M4, presets, edición de módulos)</td><td>6-8 h</td><td>3-4 Shorts/sem · taller mensual · edición de clips</td></tr>
+  </table>
+  </div>
+  <div class="callout ok"><b>Activo oculto:</b> el canal de terror de Bingus y Johan se documenta dentro del Skool como "caso en vivo" — los miembros ven el sistema aplicado en tiempo real. Casi ninguna comunidad de la competencia puede ofrecer esto.</div>
+</section>
+
+<!-- 02 AVATAR -->
+<section id="avatar">
+  <div class="chap"><span class="tc">CAP. 02 · 07:30</span><span class="chap-line"></span></div>
+  <h2>El cliente potencial, a fondo</h2>
+  <p class="lede">Un avatar principal, dos variantes, su día a día, sus palabras literales y a quién NO dejamos entrar.</p>
+
+  <div class="card red" style="margin-bottom:14px">
+    <span class="tag r">Avatar principal</span>
+    <h3>"El Aspirante Estancado" — 20 a 32 años, LATAM</h3>
+    <p>Trabaja o estudia. Consume contenido de "dinero online" y YouTube growth. Ya intentó (o está por intentar) un canal. No busca fama: busca <b>ingresos y libertad</b>. El hito que sueña es <b>el primer pago de AdSense</b> — no por el monto, sino porque prueba que "esto es real".</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <span class="tag k">Variante A · ~60% del mercado</span>
+      <h3>Desde cero, sin cara</h3>
+      <ul>
+        <li>Quiere un canal faceless / cash cow: Reddit, finanzas, terror, curiosidades.</li>
+        <li>Su bloqueo nº1 es <b>elegir nicho</b>: miedo a invertir meses en algo muerto.</li>
+        <li>Ha visto 50 videos de "cómo empezar" y no ha subido ninguno.</li>
+        <li>Compra por: <b>sistema paso a paso + nichos ya validados</b>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag k">Variante B · ~40% del mercado</span>
+      <h3>Canal estancado, sin monetizar</h3>
+      <ul>
+        <li>Canal con &lt;1.000 subs; publica por intuición y se frustra con 40 vistas.</li>
+        <li>Su bloqueo nº1: <b>no sabe qué está mal</b> (¿nicho? ¿títulos? ¿retención?).</li>
+        <li>Compra por: <b>auditoría de SU canal + plan concreto</b>, no teoría genérica.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Un día en su vida (para escribir copy que le hable)</h4>
+  <div class="card">
+    <p>Se despierta a las 6:30, revisa el teléfono antes de levantarse. En el trayecto al trabajo/clase ve Shorts de "gané $3.000 con un canal sin cara". En el almuerzo abre una nota del celular donde tiene 4 ideas de canal que nunca ejecutó. Por la noche, cansado, se dice "mañana empiezo", ve 2 tutoriales más y se duerme con culpa. <b>El sábado es su ventana real de trabajo</b> — nuestro sistema debe caber en 8-10 horas semanales, concentradas en fin de semana.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h4>Dolores (ordenados por intensidad)</h4>
+      <ul>
+        <li><b>Parálisis por infoxicación:</b> mil videos gratis, cero orden ni secuencia.</li>
+        <li><b>Ciclo de abandono:</b> empieza, no ve resultados al mes 2, abandona, se culpa.</li>
+        <li><b>La edición lo consume:</b> 6-8 h por video y el resultado se ve amateur.</li>
+        <li><b>Síndrome del tren perdido:</b> "YouTube ya está saturado, llegué tarde".</li>
+        <li><b>Desconfianza:</b> ya compró un curso grabado que no le sirvió.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Voz del cliente (frases literales que usaremos en el copy)</h4>
+      <ul>
+        <li>"No sé qué nicho elegir, no quiero perder meses en algo que no funciona."</li>
+        <li>"Subo videos y nadie los ve, no sé qué estoy haciendo mal."</li>
+        <li>"No quiero mostrar mi cara ni que mi familia se entere todavía."</li>
+        <li>"¿Esto de los canales de Reddit de verdad funciona o es humo?"</li>
+        <li>"Necesito que alguien que ya lo logró me diga qué hacer, en mi idioma."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Objeciones y respuesta oficial del equipo</h4>
+      <ul>
+        <li><b>"Ya compré cursos y nada"</b> → "Por eso esto no es un curso: cada semana revisamos canales de miembros en vivo. El curso es el mapa; las llamadas son el GPS."</li>
+        <li><b>"No quiero mostrar mi cara"</b> → "Nuestros propios canales monetizados son sin cara. Es literalmente nuestra especialidad."</li>
+        <li><b>"No tengo tiempo"</b> → "El sistema está diseñado para 8-10 h semanales. Si tienes los sábados, tienes lo necesario."</li>
+        <li><b>"¿Y si no me funciona?"</b> → "Garantía de 14 días + el reto de 30 días te da estructura desde el día 1."</li>
+        <li><b>"Está caro"</b> → "Un curso grabado cuesta lo mismo y nadie revisa tu canal. Aquí el precio fundador queda congelado de por vida."</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>A quién NO aceptamos (descalificación)</h4>
+      <ul>
+        <li>Busca "dinero rápido en 30 días" — va a hacer churn y pedir reembolso.</li>
+        <li>Quiere delegarlo todo desde el día 1 ("¿me lo hacen ustedes?") — eso es agencia, no comunidad.</li>
+        <li>Canales ya monetizados que quieren escalar — se atienden con consultoría 1-a-1 de ticket alto (upsell del cap. 05), no dentro del Skool.</li>
+        <li>Menores de edad — por temas de pagos, AdSense y responsabilidad.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>Dónde está hoy (canales de adquisición, en orden de prioridad)</h4>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Canal</th><th>Comportamiento</th><th>Cómo lo alcanzamos</th></tr>
+    <tr><td><b>YouTube largo</b></td><td>Ve videos "gané $X con canal de Reddit/finanzas"</td><td>Videos de casos de Lerruii + desgloses de Bingus</td></tr>
+    <tr><td><b>Shorts / TikTok</b></td><td>Consume dinero-online y edición en scroll nocturno</td><td>Volumen de Johan (3-4/sem) + clips de llamadas</td></tr>
+    <tr><td><b>Comunidades</b></td><td>Discord/Telegram de novatos; pregunta y desconfía</td><td>Presencia orgánica, sin spam: responder con valor</td></tr>
+    <tr><td><b>Audiencia prestada</b></td><td>Sigue a creadores top de Perú</td><td>Red de Bingus: menciones, colaboraciones, entrevistas</td></tr>
+  </table>
+  </div>
+</section>
+<!-- 03 PROPUESTA -->
+<section id="propuesta">
+  <div class="chap"><span class="tc">CAP. 03 · 13:00</span><span class="chap-line"></span></div>
+  <h2>Propuesta de valor y mensaje</h2>
+  <p class="lede">La promesa en todas sus versiones, el mecanismo único y lo que NO somos. Este capítulo es la fuente de verdad de todo el copy.</p>
+  <div class="promise">
+    <span class="kicker">Promesa central (versión completa)</span>
+    <p class="big">"Construye tu primer canal monetizado — <em>sin mostrar tu cara</em> — con el sistema del equipo detrás de canales de finanzas, Reddit y creadores top del Perú."</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h4>La promesa en 4 tamaños</h4>
+      <ul>
+        <li><b>Bio (5 palabras):</b> "De 0 a canal monetizado."</li>
+        <li><b>Gancho (1 frase):</b> "Estrategia, guion y edición en un solo sistema, guiado por gente que ya monetizó."</li>
+        <li><b>Elevator (30 seg):</b> "Somos tres especialistas — estrategia, guion y edición — que ya monetizamos canales propios y trabajamos con creadores top del Perú. Creamos una comunidad donde te acompañamos en vivo, cada semana, hasta que tu canal monetice. No es un curso: es el curso + auditorías de tu canal + una comunidad que no te deja abandonar."</li>
+        <li><b>Pitch (2 min):</b> el anterior + caso de Lerruii con números + garantía. Se usa en DMs calientes y entrevistas.</li>
+      </ul>
+    </div>
+    <div class="card mint">
+      <span class="tag m">Mecanismo único</span>
+      <h3>El Sistema de los 3 Eslabones</h3>
+      <p>El 95% no fracasa por falta de información: fracasa porque domina un eslabón y se rompe en otro. Elige buen nicho pero su guion aburre. Escribe bien pero la edición mata la retención. Aquí <b>cada eslabón lo enseña un especialista que vive de eso</b>:</p>
+      <ul>
+        <li><b>Eslabón 1 — Nicho y monetización:</b> Lerruii (4+ canales monetizados propios).</li>
+        <li><b>Eslabón 2 — Estrategia y guion:</b> Bingus (estratega de creadores top desde 2018).</li>
+        <li><b>Eslabón 3 — Edición y retención:</b> Johan (editor de El Pelao y GaboDunn).</li>
+      </ul>
+      <p style="margin-top:8px"><b>Regla de copy:</b> el mecanismo siempre se nombra igual. Repetición = marca.</p>
+    </div>
+    <div class="card">
+      <h4>Anti-posicionamiento (lo que NO somos, dicho en voz alta)</h4>
+      <ul>
+        <li><b>No somos un curso grabado</b> que compras y te abandonan.</li>
+        <li><b>No prometemos cifras de ingresos</b> ni "hazte rico en 30 días" — prometemos un canal monetizado y un sistema honesto de 4-8 meses.</li>
+        <li><b>No somos gurús sin canales:</b> cada afirmación tiene un caso detrás.</li>
+        <li><b>No es para espectadores:</b> el que no publica en 30 días recibe un mensaje del equipo, no un "qué pena".</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Mensaje por variante de avatar</h4>
+      <ul>
+        <li><b>Variante A (desde cero):</b> énfasis en "nichos ya validados" + "sin cara" + reto de 30 días. Miedo a resolver: elegir mal.</li>
+        <li><b>Variante B (estancado):</b> énfasis en "auditamos TU canal en vivo cada semana". Miedo a resolver: no saber qué está mal.</li>
+        <li>Todo anuncio, video o email debe saber a cuál de los dos le habla. Si le habla a ambos, no le habla a nadie.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 OFERTA -->
+<section id="oferta">
+  <div class="chap"><span class="tc">CAP. 04 · 19:30</span><span class="chap-line"></span></div>
+  <h2>La oferta, lección por lección</h2>
+  <p class="lede">Cinco pilares. Despliega cada módulo para ver sus lecciones y el entregable que el miembro debe producir — ningún módulo termina sin algo hecho.</p>
+
+  <h4>Pilar 1 · Classroom: La Ruta de Monetización</h4>
+  <details>
+    <summary><span class="num">M0</span><span class="t">Fundamentos y expectativas reales</span><span class="who">EQUIPO</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>0.1 Bienvenida y cómo funciona la comunidad</b> — llamadas, niveles, dónde pedir ayuda. (5 min)</li>
+        <li><b>0.2 La línea de tiempo honesta</b> — qué pasa en el mes 1, 3 y 6; por qué el 95% abandona en el mes 2 y cómo el reto lo evita. (10 min)</li>
+        <li><b>0.3 Herramientas y presupuesto</b> — stack completo de $0 a $100/mes; qué NO comprar todavía. (12 min)</li>
+        <li><b>0.4 Tu plan de 8-10 horas semanales</b> — plantilla de calendario; cómo producir 2 videos/sem trabajando o estudiando. (10 min)</li>
+        <li><b>Entregable:</b> calendario semanal personal publicado en el canal #compromisos.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">M1</span><span class="t">Nicho y validación</span><span class="who">LERRUII</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>1.1 Los 3 filtros de un nicho rentable</b> — demanda comprobable, CPM aceptable, capacidad de producir 100 videos. (15 min)</li>
+        <li><b>1.2 Cómo leer la demanda con datos</b> — outliers, canales espejo, señales de saturación real vs percibida. (18 min)</li>
+        <li><b>1.3 CPM y monetización por nicho</b> — por qué finanzas paga 10x más que gaming; tabla comparativa de la bóveda. (12 min)</li>
+        <li><b>1.4 Análisis de competencia en 60 minutos</b> — plantilla: 5 canales, qué copiar, qué evitar, qué hueco atacar. (15 min)</li>
+        <li><b>1.5 Caso real: mis canales de Reddit y finanzas</b> — decisiones, errores y números reales de Lerruii. (20 min)</li>
+        <li><b>Entregable:</b> nicho elegido y validado con el checklist de 10 puntos. Sin esto no se avanza a M2.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">M2</span><span class="t">Estrategia y posicionamiento del canal</span><span class="who">BINGUS</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>2.1 Ángulo: el mismo nicho, dicho diferente</b> — cómo diferenciarse sin inventar un nicho nuevo. (15 min)</li>
+        <li><b>2.2 Formatos faceless que funcionan en 2026</b> — narración + stock, Reddit stories, documental corto, listas; pros y contras de cada uno. (18 min)</li>
+        <li><b>2.3 Arquitectura del canal</b> — nombre, banner, about, playlists; qué importa de verdad y qué es perfeccionismo. (10 min)</li>
+        <li><b>2.4 El plan de los primeros 8 videos</b> — mezcla de búsqueda + tendencia + apuesta; plantilla de planificación. (15 min)</li>
+        <li><b>2.5 Lo que aprendí con los creadores top</b> — principios de estrategia de mishu, GaboDunn y compañía aplicados a canales pequeños. (20 min)</li>
+        <li><b>Entregable:</b> plan de contenido de 30 días con los 8 primeros títulos provisionales.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">M3</span><span class="t">Guion y storytelling que retiene</span><span class="who">BINGUS</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>3.1 La estructura maestra</b> — hook, promesa, loops abiertos, pago final; el mapa minuto a minuto de un video que retiene. (20 min)</li>
+        <li><b>3.2 Hooks: 10 fórmulas con ejemplos</b> — los primeros 15 segundos deciden todo; banco de hooks por nicho. (15 min)</li>
+        <li><b>3.3 Storytelling aplicado a faceless</b> — cómo generar emoción sin rostro: tensión, ritmo, especificidad. (18 min)</li>
+        <li><b>3.4 La voz: grabar tú, locutor o IA</b> — criterios, costos y errores de cada opción; normas de calidad mínima. (12 min)</li>
+        <li><b>3.5 Duración y ritmo por nicho</b> — cuánto debe durar tu video según tu nicho y por qué. (10 min)</li>
+        <li><b>Entregable:</b> guion del video 1 escrito con la plantilla y revisado en la auditoría del jueves.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">M4</span><span class="t">Edición que retiene</span><span class="who">JOHAN</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>4.1 Mi flujo de trabajo de A a Z</b> — de guion a video exportado en 4-6 horas; el orden exacto de Johan. (25 min)</li>
+        <li><b>4.2 Edición de ritmo</b> — cortes, zooms, movimiento y silencio; qué mantiene el ojo pegado. (20 min)</li>
+        <li><b>4.3 B-roll y visuales sin problemas de copyright</b> — fuentes, reglas de uso y cómo no ganarse un strike. (15 min)</li>
+        <li><b>4.4 Sonido: la mitad de la retención</b> — música, SFX y mezcla básica; presets incluidos. (15 min)</li>
+        <li><b>4.5 Uso de las plantillas y presets de la bóveda</b> — instalación y adaptación (Premiere y CapCut). (12 min)</li>
+        <li><b>4.6 Exportación y control de calidad</b> — checklist final antes de subir. (8 min)</li>
+        <li><b>Entregable:</b> video 1 editado y subido (aunque sea imperfecto — la regla es publicar).</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">M5</span><span class="t">Publicación, títulos, miniaturas y datos</span><span class="who">EQUIPO</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>5.1 Títulos: 8 fórmulas y 5 errores</b> — curiosidad + especificidad; banco por nicho. (15 min)</li>
+        <li><b>5.2 Miniaturas: principios, no plantillas</b> — legibilidad a tamaño pulgar, contraste, una sola idea; herramientas gratuitas. (18 min)</li>
+        <li><b>5.3 Las primeras 48 horas</b> — qué mirar, qué ignorar y cuándo NO tocar nada. (10 min)</li>
+        <li><b>5.4 YouTube Analytics sin volverse loco</b> — las 4 métricas que importan (CTR, retención, duración media, fuentes) y las 20 que no. (15 min)</li>
+        <li><b>5.5 Iteración: el protocolo de mejora</b> — qué cambiar tras 5 videos según los datos; árbol de decisión. (15 min)</li>
+        <li><b>Entregable:</b> tracker de métricas activo con los primeros 4 videos registrados.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">M6</span><span class="t">Monetización y diversificación</span><span class="who">LERRUII</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>6.1 Requisitos y proceso de monetización</b> — 1.000 subs + 4.000 h (o vía Shorts); cómo verificar tu progreso real. (12 min)</li>
+        <li><b>6.2 AdSense en LATAM</b> — setup, impuestos básicos, métodos de cobro por país, errores que congelan pagos. (18 min)</li>
+        <li><b>6.3 Si te rechazan: el protocolo</b> — causas típicas (contenido reutilizado) y cómo apelar con éxito. (15 min)</li>
+        <li><b>6.4 Más allá de AdSense</b> — afiliados, patrocinios pequeños y productos propios; cuándo activar cada uno. (15 min)</li>
+        <li><b>6.5 Escalar: ¿segundo canal o profundizar?</b> — el árbol de decisión post-monetización. (12 min)</li>
+        <li><b>Entregable:</b> canal enviado a revisión de monetización + plan de diversificación a 90 días.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h4>Pilar 2 · Llamadas en vivo: agendas minuto a minuto</h4>
+  <details>
+    <summary><span class="num">MAR</span><span class="t">Estrategia y Q&A semanal · 60 min</span><span class="who">BINGUS</span></summary>
+    <div class="inner">
+      <ul>
+        <li><b>00:00-05:00</b> — Wins de la semana: 3 miembros comparten avances (prueba social interna).</li>
+        <li><b>05:00-25:00</b> — Tema de la semana: mini-clase sobre un cuello de botella común (rotación mensual: nicho → guion → miniaturas → datos).</li>
+        <li><b>25:00-55:00</b> — Q&A abierto con cola ordenada en el chat.</li>
+        <li><b>55:00-60:00</b> — Acción de la semana: una sola tarea que todos deben completar antes del martes siguiente.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">JUE</span><span class="t">Auditoría de canales en vivo · 60-75 min</span><span class="who">ROTATIVO</span></summary>
+    <div class="inner">
+      <p>Se auditan 3-4 canales por sesión, elegidos por formulario (prioridad: quien completó la acción de la semana). Formato por canal (15 min):</p>
+      <ul>
+        <li><b>Min 0-5</b> — El miembro presenta: nicho, objetivo, métricas actuales.</li>
+        <li><b>Min 5-12</b> — Revisión en pantalla: títulos, miniaturas, retención del último video, guion si aplica.</li>
+        <li><b>Min 12-15</b> — Plan concreto: máximo 3 cambios para los próximos 2 videos (más de 3 = parálisis).</li>
+        <li>Cada auditoría se recorta en 2-3 clips para el TOFU (con permiso del miembro).</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">MES</span><span class="t">Taller de edición en directo · 90 min</span><span class="who">JOHAN</span></summary>
+    <div class="inner">
+      <ul>
+        <li>Johan edita en vivo un video real de un miembro (sorteado entre los que completaron el reto del mes).</li>
+        <li>Estructura: 15 min de análisis del material crudo → 60 min de edición comentada → 15 min de preguntas.</li>
+        <li>El proyecto final se sube a la bóveda como material de estudio.</li>
+      </ul>
+    </div>
+  </details>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <span class="tag k">Pilar 3 · La bóveda (recursos)</span>
+      <h3>Inventario completo</h3>
+      <ul>
+        <li><b>Base de 50 nichos validados</b> — con CPM estimado, dificultad, ejemplos de canales y veredicto del equipo. Se actualiza trimestralmente.</li>
+        <li><b>Plantillas de guion</b> — 4 formatos: historia de Reddit, explicativo de finanzas, terror narrativo, lista/ranking.</li>
+        <li><b>Presets y proyectos de Johan</b> — Premiere y CapCut: transiciones, subtítulos, colorimetría, mezcla de audio.</li>
+        <li><b>Checklist de publicación</b> — 12 puntos pre-subida.</li>
+        <li><b>Tracker de métricas</b> — hoja de cálculo con semáforos automáticos.</li>
+        <li><b>Banco de hooks y títulos</b> — organizado por nicho, alimentado por las auditorías.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag k">Pilar 4 · Gamificación (niveles de Skool)</span>
+      <h3>Qué desbloquea cada nivel</h3>
+      <ul>
+        <li><b>Nivel 1 (entrada):</b> classroom M0-M2 + llamadas.</li>
+        <li><b>Nivel 2:</b> M3-M6 completos + plantillas de guion.</li>
+        <li><b>Nivel 3:</b> presets premium de Johan + banco de hooks.</li>
+        <li><b>Nivel 4:</b> base de 50 nichos completa (versión con veredictos).</li>
+        <li><b>Nivel 6:</b> prioridad permanente en auditorías de los jueves.</li>
+        <li><b>Premio mensual</b> al top del leaderboard: auditoría privada 1-a-1 de 30 min.</li>
+        <li>La lógica: los puntos se ganan participando → la participación reduce churn → los niveles hacen visible el progreso.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card mint" style="margin-top:14px">
+    <span class="tag m">Pilar 5 · El laboratorio</span>
+    <h3>Canal de terror en tiempo real</h3>
+    <p>Un post mensual fijo ("Diario del laboratorio") donde Bingus y Johan documentan su canal de terror: qué decidieron, qué probaron, capturas de métricas reales, qué falló. <b>Es la razón nº1 para no cancelar:</b> nadie más puede mostrar su propio canal creciendo en vivo con total transparencia.</p>
+  </div>
+</section>
+<!-- 05 PRECIO -->
+<section id="precio">
+  <div class="chap"><span class="tc">CAP. 05 · 28:00</span><span class="chap-line"></span></div>
+  <h2>Precios: modelo, matemática y escenarios</h2>
+  <p class="lede">De pago desde el día 1, con precio fundador limitado. Aquí está la matemática completa para que la decisión sea con números, no con intuición.</p>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Etapa</th><th>Precio</th><th>Condición</th><th>Objetivo</th></tr>
+    <tr><td><b>Fundadores</b></td><td><b>$29 USD/mes</b></td><td>Primeros 50 · congelado de por vida</td><td>Llenar la comunidad, actividad y primeros testimonios</td></tr>
+    <tr><td><b>Regular</b></td><td><b>$49 USD/mes</b></td><td>Desde el miembro 51</td><td>MRR sostenible</td></tr>
+    <tr><td><b>Anual</b></td><td><b>$390 USD/año</b></td><td>2 meses gratis + auditoría privada de bienvenida</td><td>Caja adelantada y churn cercano a cero en anuales</td></tr>
+    <tr><td><b>Upsell (fase 2)</b></td><td><b>$300-500 USD</b></td><td>Consultoría 1-a-1 / done-with-you</td><td>Ticket alto para monetizados que quieren escalar</td></tr>
+  </table>
+  </div>
+
+  <h4>Matemática del negocio (supuestos conservadores)</h4>
+  <div class="grid g3">
+    <div class="kpi"><div class="n">$362</div><div class="l">LTV fundador ($29 ÷ 8% churn)</div></div>
+    <div class="kpi"><div class="n">$612</div><div class="l">LTV regular ($49 ÷ 8% churn)</div></div>
+    <div class="kpi"><div class="n r">12,5 m</div><div class="l">Vida media del miembro con churn 8%</div></div>
+  </div>
+  <div class="tbl-scroll" style="margin-top:14px">
+  <table class="tbl">
+    <tr><th>Escenario a mes 6</th><th>Miembros</th><th>Composición</th><th>MRR</th><th>Por socio (÷3, antes de costos)</th></tr>
+    <tr><td class="bad">Pesimista</td><td>40</td><td>35 fundadores + 5 regulares</td><td><b>$1.260</b></td><td>~$420</td></tr>
+    <tr><td class="warn">Base</td><td>80</td><td>45 fundadores + 35 regulares</td><td><b>$3.020</b></td><td>~$1.000</td></tr>
+    <tr><td class="ok">Optimista</td><td>130</td><td>48 fundadores + 82 regulares</td><td><b>$5.410</b></td><td>~$1.800</td></tr>
+  </table>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h4>Por qué NO empezar con Skool gratuito</h4>
+      <ul>
+        <li>Consume el mismo tiempo del equipo con conversión típica del 1-5%.</li>
+        <li>Atrae coleccionistas de contenido gratis que no ejecutan ni testimonian.</li>
+        <li>Una comunidad de pago de 50 activos vale más (en testimonios y MRR) que una gratis de 1.000 fantasmas.</li>
+        <li><b>Excepción pactada:</b> si la lista de espera queda &lt;150 en semana 4, se activa una "antesala" gratuita con solo M0 + masterclass, diseñada para ascender al de pago.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Reglas de precio (para no improvisar bajo presión)</h4>
+      <ul>
+        <li>Nunca descuentos fuera de la ventana de fundadores — destruye la confianza de quien ya pagó.</li>
+        <li>El precio sube con hitos públicos: 50 miembros → $49; primer miembro monetizado → evaluar $59-69.</li>
+        <li>El anual solo se ofrece DENTRO de la comunidad, tras el primer mes (compra en caliente, con confianza ganada).</li>
+        <li>Precios en USD; evaluar precio regional (PEN/COP/MXN) solo si los datos de la semana de lanzamiento muestran fricción de pago.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout ok"><b>Texto oficial de la garantía:</b> "Únete, entra a las llamadas y sigue el sistema durante 14 días. Si en ese tiempo no ves un camino claro para tu canal, escríbenos una palabra: reembolso. Sin formularios, sin preguntas incómodas."</div>
+</section>
+
+<!-- 06 EMBUDO -->
+<section id="embudo">
+  <div class="chap"><span class="tc">CAP. 06 · 34:30</span><span class="chap-line"></span></div>
+  <h2>El embudo completo, con números y guiones</h2>
+  <p class="lede">Del scroll al pago en cuatro etapas. Incluye las tasas de conversión esperadas, la secuencia de emails, el guion de DM y la estructura del VSL y la página de venta.</p>
+
+  <h4>Los números del embudo (metas de la primera campaña)</h4>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Etapa</th><th>Métrica</th><th>Meta</th><th>Tasa esperada</th></tr>
+    <tr><td>TOFU</td><td>Vistas totales del contenido (8 semanas)</td><td>150.000+</td><td>—</td></tr>
+    <tr><td>TOFU → MOFU</td><td>Registros al lead magnet</td><td>500</td><td>~0,3-0,5% de vistas</td></tr>
+    <tr><td>MOFU</td><td>Lista de espera activa (abren emails)</td><td>300</td><td>~60% de registros</td></tr>
+    <tr><td>MOFU → BOFU</td><td>Fundadores que pagan</td><td>50</td><td>~15% de lista + DMs calientes</td></tr>
+    <tr><td>POST</td><td>Activos tras 30 días</td><td>42+</td><td>Churn mes 1 ≤ 15%</td></tr>
+  </table>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="funnel-stage">
+      <div class="fs-label">TOFU<small>Descubrimiento</small></div>
+      <div>
+        <h3>Contenido orgánico de los 3 perfiles</h3>
+        <ul>
+          <li><b>Lerruii:</b> casos con números — "cómo moneticé un canal de Reddit" (YouTube largo + Shorts).</li>
+          <li><b>Bingus:</b> desgloses de estrategia de creadores top (YouTube largo + TikTok).</li>
+          <li><b>Johan:</b> antes/después de edición, alto volumen (Shorts + TikTok).</li>
+          <li><b>CTA único y repetido en TODO:</b> "El sistema completo está gratis en la descripción" → lead magnet. Un solo CTA; dos CTAs = cero clics.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="funnel-stage">
+      <div class="fs-label">MOFU<small>Captura</small></div>
+      <div>
+        <h3>Lead magnet + secuencia de emails</h3>
+        <ul>
+          <li><b>Imán principal:</b> masterclass evergreen de 45 min — "El Sistema de los 3 Eslabones para monetizar un canal sin cara". Estructura: 5 min historia del equipo → 10 min por eslabón (30) → 5 min casos con números → 5 min invitación a la lista de espera.</li>
+          <li><b>Imán secundario (para Shorts/TikTok):</b> PDF "25 nichos faceless validados para 2026" — extracto de la bóveda, con marca de agua y CTA.</li>
+          <li>Captura: email + WhatsApp/Telegram opcional. Herramienta simple (systeme.io o similar, decisión del cap. 12).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="funnel-stage">
+      <div class="fs-label">BOFU<small>Conversión</small></div>
+      <div>
+        <h3>Página de venta + VSL + DMs calientes</h3>
+        <ul>
+          <li>Página "about" del Skool con la estructura de 11 bloques (abajo).</li>
+          <li>VSL de ~4:40 con Bingus como cara (guion abajo).</li>
+          <li><b>Urgencia real, nunca falsa:</b> 50 cupos fundadores a $29, contador de cupos restantes actualizado a mano y verificable.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="funnel-stage">
+      <div class="fs-label">POST<small>Retención</small></div>
+      <div>
+        <h3>Onboarding y primer resultado rápido</h3>
+        <ul>
+          <li>Detallado completo en el cap. 09 — llamada de bienvenida en 72 h, quick win en semana 1, reto de 30 días.</li>
+          <li>Cada #win alimenta el TOFU: testimonio → clip → nuevo contenido. El embudo se muerde la cola.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h4>La secuencia de 5 emails (post-masterclass)</h4>
+  <details>
+    <summary><span class="num">E1</span><span class="t">Día 0 · "Lo que nadie te dijo sobre monetizar"</span><span class="who">HISTORIA</span></summary>
+    <div class="inner">
+      <p><b>Objetivo:</b> presentar al equipo y la promesa; generar respuesta (pedir reply).</p>
+      <ul>
+        <li>Historia de Lerruii: el primer canal que fracasó ANTES de los que monetizaron — vulnerabilidad primero, autoridad después.</li>
+        <li>Presenta el mecanismo: "no fracasaste por falta de información, fracasaste porque el sistema tiene 3 eslabones y te faltó uno".</li>
+        <li><b>CTA:</b> "Responde este correo con tu situación: ¿empiezas de cero o tienes canal estancado?" (segmenta A/B para los siguientes emails).</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">E2</span><span class="t">Día 2 · "Los números reales de un canal de Reddit"</span><span class="who">PRUEBA</span></summary>
+    <div class="inner">
+      <p><b>Objetivo:</b> demostrar con capturas y cifras que el equipo hizo lo que enseña.</p>
+      <ul>
+        <li>Caso desglosado: línea de tiempo del canal de Reddit de Lerruii — mes a mes hasta monetizar.</li>
+        <li>Honestidad calculada: incluir el mes malo. La transparencia diferencia de los gurús.</li>
+        <li><b>CTA:</b> ver el desglose completo en video (contenido TOFU reciclado).</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">E3</span><span class="t">Día 4 · "El sistema de los 3 eslabones, explicado"</span><span class="who">MECANISMO</span></summary>
+    <div class="inner">
+      <ul>
+        <li>Explica el mecanismo completo y por qué un curso grabado no puede resolverlo (falta el eslabón "alguien revisa TU canal").</li>
+        <li>Presenta a los 3 con una línea de autoridad cada uno.</li>
+        <li><b>CTA:</b> "El [fecha] abrimos 50 cupos fundadores. Los de esta lista entran 24 h antes que el público."</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">E4</span><span class="t">Día 6 · "¿Y si ya compré cursos y no funcionó?"</span><span class="who">OBJECIONES</span></summary>
+    <div class="inner">
+      <ul>
+        <li>Formato FAQ: las 5 objeciones del cap. 02 con las respuestas oficiales.</li>
+        <li>Incluir la garantía textual y el precio fundador con el aumento programado a $49.</li>
+        <li><b>CTA:</b> "Mañana se abre. Este es el link que se activará a las [hora]."</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary><span class="num">E5</span><span class="t">Día 7 · "Abrimos. 50 cupos. Precio congelado de por vida."</span><span class="who">APERTURA</span></summary>
+    <div class="inner">
+      <ul>
+        <li>Corto y directo: promesa + qué incluye (5 bullets) + precio + garantía + link.</li>
+        <li>Durante la semana de apertura: emails diarios cortos (ver día a día en cap. 08) — wins, cupos restantes, última llamada.</li>
+      </ul>
+    </div>
+  </details>
+
+  <h4>Guion de DM para la red caliente (contactos y seguidores activos)</h4>
+  <div class="script"><span class="lbl">Mensaje 1 · personalizado, sin link</span>"¡[Nombre]! ¿Cómo va [referencia real a su canal/proyecto]? Te escribo porque con Bingus y Johan estamos armando algo que creo que te puede servir: una comunidad donde acompañamos en vivo a gente que quiere monetizar su primer canal. Antes de abrirla al público quería contárselo a la gente que conozco. ¿Te cuento cómo funciona?"</div>
+  <div class="script"><span class="lbl">Mensaje 2 · solo si responde con interés</span>"Es simple: el curso completo (nicho → guion → edición → monetización), dos llamadas en vivo por semana donde auditamos canales de los miembros, y todos los recursos que usamos nosotros. Los primeros 50 entran a $29/mes congelado de por vida (después sube a $49). Abrimos el [fecha]. Si quieres te aparto el cupo antes de que abramos al público: [link]."</div>
+  <div class="callout"><b>Regla de DMs:</b> máximo 2 mensajes; si no responde, no se insiste. La red caliente vale más que 10 fundadores — no se quema con spam.</div>
+
+  <h4>Estructura del VSL (~4:40, Bingus a cámara)</h4>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Tiempo</th><th>Bloque</th><th>Contenido</th></tr>
+    <tr><td><b>0:00-0:20</b></td><td>Hook</td><td>"Si llevas meses viendo videos de cómo monetizar un canal y todavía no tienes uno, el problema no eres tú. Es que nadie te dio el sistema completo."</td></tr>
+    <tr><td><b>0:20-1:00</b></td><td>Problema</td><td>El ciclo del aspirante: consume → empieza → se estanca en un eslabón → abandona → se culpa. Nombrar los 3 eslabones.</td></tr>
+    <tr><td><b>1:00-1:50</b></td><td>Autoridad</td><td>Quiénes somos: canales propios monetizados (capturas) + creadores con los que trabajamos (nombres).</td></tr>
+    <tr><td><b>1:50-2:50</b></td><td>Mecanismo</td><td>El Sistema de los 3 Eslabones y por qué una comunidad en vivo lo resuelve donde un curso grabado no puede.</td></tr>
+    <tr><td><b>2:50-3:40</b></td><td>Oferta</td><td>Los 5 pilares en 50 segundos: ruta, llamadas, bóveda, reto, laboratorio.</td></tr>
+    <tr><td><b>3:40-4:20</b></td><td>Garantía + urgencia</td><td>Garantía textual de 14 días + 50 cupos fundadores a $29 congelado.</td></tr>
+    <tr><td><b>4:20-4:40</b></td><td>CTA</td><td>"El botón está abajo. Nos vemos adentro el martes en la primera llamada."</td></tr>
+  </table>
+  </div>
+
+  <h4>Página de venta: los 11 bloques en orden</h4>
+  <div class="card">
+    <ul>
+      <li><b>1. Headline + subheadline:</b> la promesa central + "sin mostrar tu cara, en español, con el equipo detrás de [nombres]".</li>
+      <li><b>2. VSL</b> incrustado.</li>
+      <li><b>3. El espejo:</b> 4-5 frases de la "voz del cliente" (cap. 02) tal cual — el lector debe pensar "esto es sobre mí".</li>
+      <li><b>4. El mecanismo:</b> los 3 eslabones con un especialista en cada uno.</li>
+      <li><b>5. Qué incluye:</b> los 5 pilares con detalle escaneable.</li>
+      <li><b>6. El equipo:</b> foto + una línea de autoridad + logos/nombres de creadores.</li>
+      <li><b>7. Casos:</b> capturas de los canales monetizados de Lerruii y del canal de terror.</li>
+      <li><b>8. Precio:</b> fundador vs regular, con contador de cupos restantes.</li>
+      <li><b>9. Garantía</b> con el texto oficial.</li>
+      <li><b>10. FAQ:</b> las 5 objeciones + "¿cuánto tiempo necesito?" + "¿sirve para mi país?".</li>
+      <li><b>11. CTA final</b> con recordatorio del aumento de precio programado.</li>
+    </ul>
+  </div>
+</section>
+<!-- 07 CONTENIDO -->
+<section id="contenido">
+  <div class="chap"><span class="tc">CAP. 07 · 43:00</span><span class="chap-line"></span></div>
+  <h2>Estrategia de contenido + banco de ideas</h2>
+  <p class="lede">Cadencia mínima sostenible y 24 ideas listas para producir. Regla madre: todo el contenido sale del propio sistema — nada se crea desde cero.</p>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Quién</th><th>Formato</th><th>Cadencia</th><th>Ángulo</th><th>Trabajo del contenido</th></tr>
+    <tr><td><b>Bingus</b></td><td>Video largo YouTube</td><td>1 / semana</td><td>Desgloses de estrategia</td><td>Autoridad → lead magnet</td></tr>
+    <tr><td><b>Lerruii</b></td><td>Video largo/mediano</td><td>1 / 2 semanas</td><td>Casos propios con números</td><td>Prueba → lead magnet</td></tr>
+    <tr><td><b>Johan</b></td><td>Shorts / TikTok</td><td>3-4 / semana</td><td>Edición antes/después</td><td>Alcance → PDF de nichos</td></tr>
+    <tr><td><b>Equipo</b></td><td>Clips de llamadas</td><td>2 / semana (post-lanzamiento)</td><td>Auditorías reales</td><td>Prueba social del Skool</td></tr>
+  </table>
+  </div>
+
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card">
+      <h4>Banco Bingus (largos)</h4>
+      <ul>
+        <li>"Analicé por qué [creador top] retiene 8 minutos — cópiale esto"</li>
+        <li>"La estrategia que uso con creadores grandes, aplicada a un canal de 0 subs"</li>
+        <li>"5 canales faceless que explotaron en 2026 (y el patrón que comparten)"</li>
+        <li>"Cómo estructuro un guion que la gente no puede dejar de ver"</li>
+        <li>"Errores que veo en el 90% de canales pequeños (auditoría en vivo)"</li>
+        <li>"Qué haría si empezara un canal de cero en 2026, con 8 h a la semana"</li>
+        <li>"El diario de nuestro canal de terror: mes 1 con números reales"</li>
+        <li>"Por qué tu canal no crece (no es el algoritmo)"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Banco Lerruii (casos)</h4>
+      <ul>
+        <li>"Cómo moneticé un canal de Reddit: línea de tiempo completa con números"</li>
+        <li>"Moneticé 2 canales de finanzas en 2023 — esto es lo que repetiría"</li>
+        <li>"Los 5 nichos que YO elegiría hoy para un canal sin cara"</li>
+        <li>"Cuánto paga realmente AdSense en LATAM (capturas reales)"</li>
+        <li>"El error que retrasó mi primera monetización 3 meses"</li>
+        <li>"Reddit vs finanzas: qué canal monetiza más rápido (lo probé)"</li>
+        <li>"Cómo validar un nicho en 60 minutos antes de grabar nada"</li>
+        <li>"Qué pasa después de monetizar: mis números del mes 1 al 6"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Banco Johan (Shorts)</h4>
+      <ul>
+        <li>"Edité el mismo clip mal y bien — mira la diferencia" (antes/después)</li>
+        <li>"3 cortes que salvan cualquier video aburrido"</li>
+        <li>"Así edita alguien que trabaja con canales grandes (60 seg)"</li>
+        <li>"El truco de sonido que duplica la retención"</li>
+        <li>"Edité un video de un sub de la comunidad en 60 segundos"</li>
+        <li>"Errores de edición que gritan 'amateur'"</li>
+        <li>"Mi flujo para editar un video completo en 4 horas"</li>
+        <li>"Zoom, corte o silencio: cuándo usar cada uno"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h4>Estructura estándar de un video de desglose (Bingus/Lerruii)</h4>
+      <ul>
+        <li><b>0:00</b> Hook con el resultado ("este canal pasó de 0 a monetizado en 5 meses").</li>
+        <li><b>0:20</b> Promesa: "te muestro las 3 decisiones que lo lograron".</li>
+        <li><b>Cuerpo:</b> decisión → evidencia en pantalla → cómo aplicarlo tú.</li>
+        <li><b>Cierre:</b> resumen de 20 seg + CTA único al lead magnet.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Reglas de reciclaje (mínimo esfuerzo, máximo alcance)</h4>
+      <ul>
+        <li>1 video largo → 3 clips verticales + 1 email + 1 post en el Skool.</li>
+        <li>1 auditoría del jueves → 2-3 clips TOFU (con permiso del miembro).</li>
+        <li>1 win de miembro → captura + historia + clip testimonial.</li>
+        <li>Nada se publica sin el CTA único de la etapa que le toca.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 08 LANZAMIENTO -->
+<section id="lanzamiento">
+  <div class="chap"><span class="tc">CAP. 08 · 49:30</span><span class="chap-line"></span></div>
+  <h2>Plan de lanzamiento: 8 semanas, tarea por tarea</h2>
+  <p class="lede">Cuatro fases con dueño en cada tarea. Regla: si la semana 4 no hay 150+ en lista, el lanzamiento se corre — no se lanza a una sala vacía.</p>
+
+  <div class="phase">
+    <div class="wk">SEM 1-2</div><div class="dot"></div>
+    <div class="body"><h3>Fase 0 · Fundaciones</h3>
+      <div class="tbl-scroll"><table class="tbl">
+        <tr><th>Tarea</th><th>Dueño</th></tr>
+        <tr><td>Cerrar las 8 decisiones del cap. 12 en una reunión de 2 h</td><td><b>Equipo</b></td></tr>
+        <tr><td>Crear el Skool, estructura de canales, niveles y reglas</td><td><b>Lerruii</b></td></tr>
+        <tr><td>Grabar y editar M0, M1 y M2</td><td><b>Lerruii + Bingus / edita Johan</b></td></tr>
+        <tr><td>Grabar la masterclass (lead magnet) y montar página de captura</td><td><b>Bingus / edita Johan</b></td></tr>
+        <tr><td>Redactar PDF "25 nichos" desde la base de Lerruii</td><td><b>Lerruii</b></td></tr>
+        <tr><td>Escribir la secuencia de 5 emails (plantillas del cap. 06)</td><td><b>Lerruii + revisa Bingus</b></td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="wk">SEM 3-4</div><div class="dot"></div>
+    <div class="body"><h3>Fase 1 · Pre-lanzamiento</h3>
+      <div class="tbl-scroll"><table class="tbl">
+        <tr><th>Tarea</th><th>Dueño</th></tr>
+        <tr><td>Activar cadencia completa de contenido con CTA al lead magnet</td><td><b>Los 3</b></td></tr>
+        <tr><td>Grabar M3 y M4</td><td><b>Bingus + Johan</b></td></tr>
+        <tr><td>Guion + grabación + edición del VSL</td><td><b>Bingus / edita Johan</b></td></tr>
+        <tr><td>Montar página de venta (11 bloques del cap. 06)</td><td><b>Lerruii</b></td></tr>
+        <tr><td>Lista de 50-100 contactos calientes y primeros DMs (mensaje 1)</td><td><b>Los 3</b></td></tr>
+        <tr><td><b>Checkpoint semana 4: ¿150+ en lista?</b> Si no → activar antesala gratuita y correr fechas 2 semanas</td><td><b>Equipo</b></td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="wk">SEM 5</div><div class="dot"></div>
+    <div class="body"><h3>Fase 2 · Semana de lanzamiento, día a día</h3>
+      <div class="tbl-scroll"><table class="tbl">
+        <tr><th>Día</th><th>Acción</th></tr>
+        <tr><td><b>Lunes</b></td><td>Acceso anticipado 24 h para la lista (E5) + DMs mensaje 2 a interesados</td></tr>
+        <tr><td><b>Martes</b></td><td>Apertura pública + video de lanzamiento de Bingus + primera llamada en vivo abierta (Q&A de la comunidad, cualquiera puede entrar)</td></tr>
+        <tr><td><b>Miércoles</b></td><td>Email corto: "quedan X cupos" (número real) + clips de la llamada del martes</td></tr>
+        <tr><td><b>Jueves</b></td><td>Primera auditoría en vivo SOLO para miembros → clips como prueba social el mismo día</td></tr>
+        <tr><td><b>Viernes</b></td><td>Email de objeciones (reciclar E4) + historias de los primeros wins de onboarding</td></tr>
+        <tr><td><b>Sábado</b></td><td>Contenido de los 3: "por qué construimos esto" (ángulo personal)</td></tr>
+        <tr><td><b>Domingo</b></td><td>Última llamada: email + historias "cerramos a medianoche o al cupo 50" → cierre real</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="wk">SEM 6-8</div><div class="dot"></div>
+    <div class="body"><h3>Fase 3 · Entrega y prueba social</h3>
+      <div class="tbl-scroll"><table class="tbl">
+        <tr><th>Tarea</th><th>Dueño</th></tr>
+        <tr><td>Onboarding completo (cap. 09) + arranque del reto de 30 días</td><td><b>Equipo</b></td></tr>
+        <tr><td>Grabar M5 y M6 (los miembros aún no los necesitan)</td><td><b>Equipo + Lerruii</b></td></tr>
+        <tr><td>Recolectar y publicar primeros testimonios y wins</td><td><b>Johan (clips)</b></td></tr>
+        <tr><td>Retrospectiva: números reales vs metas del cap. 10 → ajustar oferta</td><td><b>Equipo</b></td></tr>
+        <tr><td>Planificar segunda apertura (30 días después del cierre)</td><td><b>Bingus</b></td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="callout"><b>Apertura por ventanas, no siempre abierto:</b> cerrar inscripciones entre lanzamientos crea urgencia honesta, protege el onboarding y convierte cada apertura en un evento. Cadencia sugerida: una ventana de 7 días cada 30-45 días.</div>
+</section>
+
+<!-- 09 ONBOARDING -->
+<section id="onboarding">
+  <div class="chap"><span class="tc">CAP. 09 · 56:00</span><span class="chap-line"></span></div>
+  <h2>Los primeros 30 días del miembro</h2>
+  <p class="lede">El churn se gana o se pierde en el primer mes. Este es el recorrido exacto que vive cada persona que entra — diseñado para que sienta progreso antes de que llegue el segundo cobro.</p>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Momento</th><th>Qué vive el miembro</th><th>Objetivo psicológico</th></tr>
+    <tr><td><b>Minuto 0</b></td><td>Post automático de bienvenida + video de 3 min "empieza aquí" + se le pide presentarse con su situación (¿cero o estancado?)</td><td>Compromiso público inmediato</td></tr>
+    <tr><td><b>Día 1-3</b></td><td>Completa M0 y publica su calendario en #compromisos; recibe respuesta personal de uno de los 3</td><td>"Aquí sí me ven"</td></tr>
+    <tr><td><b>Día 3-7</b></td><td>M1 completo → elige y valida su nicho con el checklist → lo publica</td><td><b>Quick win nº1:</b> la decisión que lo tenía paralizado, tomada</td></tr>
+    <tr><td><b>Día 7</b></td><td>Primera llamada del martes: comparte su nicho en los wins</td><td>Pertenencia</td></tr>
+    <tr><td><b>Día 8-14</b></td><td>M2 + M3 → plan de 30 días + guion del video 1; arranca el reto "8 videos en 30 días"</td><td>Momentum</td></tr>
+    <tr><td><b>Día 15-21</b></td><td>M4 con presets → edita y <b>publica el video 1</b> (regla: publicar imperfecto)</td><td><b>Quick win nº2:</b> dejó de ser espectador</td></tr>
+    <tr><td><b>Día 21-30</b></td><td>Videos 2-3 publicados; pide su primera auditoría del jueves</td><td>Su canal fue revisado por profesionales — el momento "esto vale lo que pago"</td></tr>
+    <tr><td><b>Día 30</b></td><td>Post de balance del mes 1 + se le muestra el plan del mes 2 (M5, iteración con datos)</td><td>Renovación natural: hay un siguiente nivel claro</td></tr>
+  </table>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card">
+      <h4>El reto "8 videos en 30 días", semana a semana</h4>
+      <ul>
+        <li><b>Sem 1:</b> nicho validado + canal creado + guiones 1-2.</li>
+        <li><b>Sem 2:</b> videos 1-2 publicados + guiones 3-4.</li>
+        <li><b>Sem 3:</b> videos 3-5 + primera revisión de miniaturas en la auditoría.</li>
+        <li><b>Sem 4:</b> videos 6-8 + análisis de datos + plan del mes 2.</li>
+        <li>Quien completa el reto entra al sorteo del taller de Johan y sube de nivel.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Protocolo anti-abandono</h4>
+      <ul>
+        <li><b>Día 10 sin actividad:</b> mensaje personal (no automático) de uno de los 3: "¿en qué te trabaste?".</li>
+        <li><b>Día 20 sin actividad:</b> invitación directa a la auditoría del jueves con cupo reservado.</li>
+        <li>Cancelación: encuesta de 1 pregunta ("¿qué te faltó?") — cada respuesta se revisa en la retro mensual.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10 KPIs -->
+<section id="kpis">
+  <div class="chap"><span class="tc">CAP. 10 · 62:30</span><span class="chap-line"></span></div>
+  <h2>Métricas: tablero semanal con semáforos</h2>
+  <p class="lede">Una métrica norte, un tablero de 20 minutos cada lunes y umbrales acordados de antemano para no discutir con los datos en la mano.</p>
+  <div class="promise" style="padding:22px 26px">
+    <span class="kicker">Métrica norte</span>
+    <p class="big">Miembros que alcanzan su <em>primer canal monetizado</em>. Todo lo demás es instrumental.</p>
+    <p class="note">Meta: primer miembro monetizado antes del mes 6. Cada monetización se documenta como caso completo (video + post + testimonio).</p>
+  </div>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>Métrica</th><th>Fórmula / fuente</th><th class="ok">Verde</th><th class="warn">Amarillo</th><th class="bad">Rojo</th><th>Reporta</th></tr>
+    <tr><td><b>Lista de espera</b></td><td>Registros acumulados (pre-lanzamiento)</td><td class="ok">300+</td><td class="warn">150-299</td><td class="bad">&lt;150</td><td>Lerruii</td></tr>
+    <tr><td><b>Conversión lanzamiento</b></td><td>Fundadores ÷ lista activa</td><td class="ok">15%+</td><td class="warn">8-14%</td><td class="bad">&lt;8%</td><td>Lerruii</td></tr>
+    <tr><td><b>MRR</b></td><td>Panel de Skool</td><td class="ok">Según escenario base</td><td class="warn">-20%</td><td class="bad">-40%</td><td>Lerruii</td></tr>
+    <tr><td><b>Churn mensual</b></td><td>Bajas ÷ miembros al inicio del mes</td><td class="ok">&lt;8%</td><td class="warn">8-12%</td><td class="bad">&gt;12%</td><td>Bingus</td></tr>
+    <tr><td><b>Activos semanales</b></td><td>Miembros con ≥1 acción ÷ total</td><td class="ok">50%+</td><td class="warn">35-49%</td><td class="bad">&lt;35%</td><td>Bingus</td></tr>
+    <tr><td><b>Reto completado</b></td><td>Completan 8 videos ÷ inscritos al reto</td><td class="ok">30%+</td><td class="warn">15-29%</td><td class="bad">&lt;15%</td><td>Johan</td></tr>
+    <tr><td><b>Asistencia a llamadas</b></td><td>Asistentes ÷ miembros (promedio semanal)</td><td class="ok">40%+</td><td class="warn">25-39%</td><td class="bad">&lt;25%</td><td>Johan</td></tr>
+  </table>
+  </div>
+  <div class="callout"><b>Regla del semáforo:</b> un rojo no se debate: dispara la acción correctiva ya pactada (cap. 11). Dos rojos consecutivos en la misma métrica = reunión extraordinaria del equipo esa semana.</div>
+</section>
+
+<!-- 11 RIESGOS -->
+<section id="riesgos">
+  <div class="chap"><span class="tc">CAP. 11 · 68:00</span><span class="chap-line"></span></div>
+  <h2>Riesgos y protocolos de respuesta</h2>
+  <p class="lede">Los seis escenarios que matan comunidades como esta. Cada uno con su prevención y su protocolo si ocurre de todas formas.</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>1 · Churn por falta de resultados rápidos</h3>
+      <p>Monetizar toma meses; el cobro llega cada 30. <b>Prevención:</b> los quick wins del cap. 09 hacen sentir progreso desde el día 3. <b>Protocolo si churn &gt;12%:</b> entrevistar a las últimas 5 bajas, reforzar la semana 3-4 del onboarding (donde más se cae) y evaluar bajar fricción del reto.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Falta de tiempo del equipo</h3>
+      <p>Los tres tienen clientes activos. <b>Prevención:</b> matriz de horas del cap. 01 firmada; llamadas en calendario fijo innegociable; el contenido se recicla, no se crea. <b>Protocolo:</b> si alguien no puede sostener sus horas 3 semanas seguidas, se renegocia la matriz y el reparto — antes de que explote, no después.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Mercado quemado por gurús</h3>
+      <p>El nicho "gana dinero con YouTube" carga desconfianza. <b>Prevención:</b> nunca prometer cifras de ingreso; todo claim con caso verificable; mostrar meses malos. <b>Protocolo ante ataques de credibilidad:</b> responder con datos públicos del laboratorio, nunca con defensa emocional.</p>
+    </div>
+    <div class="card">
+      <h3>4 · Lanzar a una sala vacía</h3>
+      <p><b>Prevención:</b> checkpoint duro de la semana 4 (150+ en lista o se corre la fecha). <b>Protocolo si conversión &lt;8%:</b> no bajar el precio; hacer 10 llamadas 1-a-1 con la lista para diagnosticar la objeción real y relanzar en 3 semanas con el mensaje corregido.</p>
+    </div>
+    <div class="card">
+      <h3>5 · Conflicto societario</h3>
+      <p>La causa nº1 de muerte de proyectos entre amigos no es el mercado: es el reparto. <b>Prevención:</b> % de ingresos, horas y proceso de salida por escrito ANTES de cobrar el primer dólar (cap. 12, decisión 4). <b>Protocolo:</b> desacuerdos se resuelven en la retro mensual con los números del cap. 10 delante, no por chat.</p>
+    </div>
+    <div class="card">
+      <h3>6 · Dependencia de una sola cara</h3>
+      <p>Si todo gira en torno a Bingus y él se satura, el producto cojea. <b>Prevención:</b> los 3 rotan en auditorías; cada módulo tiene dueño distinto; el laboratorio es de dos. <b>Protocolo:</b> cualquier llamada debe poder darla otro socio con 48 h de aviso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 DECISIONES -->
+<section id="decisiones">
+  <div class="chap"><span class="tc">CAP. 12 · 74:00</span><span class="chap-line"></span></div>
+  <h2>Decisiones pendientes: agenda de la próxima reunión</h2>
+  <p class="lede">Lo que este documento no puede decidir por ustedes. Reunión sugerida: 2 horas, las 8 decisiones en orden, nada queda "para después".</p>
+  <div class="tbl-scroll">
+  <table class="tbl">
+    <tr><th>#</th><th>Decisión</th><th>Opciones / criterio</th><th>Dueño de traer propuesta</th></tr>
+    <tr><td>1</td><td><b>Nombre y marca</b></td><td>Debe comunicar "monetización" o "sistema"; evitar "academia" y "comunidad de YouTube" genéricos. Traer 5 opciones con disponibilidad de usuario en redes</td><td>Bingus</td></tr>
+    <tr><td>2</td><td><b>Precio final</b></td><td>Validar $29/$49 contra la audiencia real; decidir postura sobre precio regional</td><td>Lerruii</td></tr>
+    <tr><td>3</td><td><b>Cara pública principal</b></td><td>Propuesta de este documento: Bingus (mayor autoridad prestada), con Lerruii y Johan como especialistas visibles</td><td>Equipo</td></tr>
+    <tr><td>4</td><td><b>Reparto y acuerdo societario</b></td><td>% de ingresos, matriz de horas (cap. 01), qué pasa si alguien sale, quién es titular de la cuenta de Skool y de los cobros. POR ESCRITO</td><td>Equipo</td></tr>
+    <tr><td>5</td><td><b>Fecha de lanzamiento</b></td><td>8 semanas desde el cierre de estas decisiones; evitar solaparse con compromisos de clientes actuales</td><td>Equipo</td></tr>
+    <tr><td>6</td><td><b>Auditoría de audiencia propia</b></td><td>Sumar seguidores/contactos reales de los 3 por plataforma para dimensionar la meta de lista de espera</td><td>Johan</td></tr>
+    <tr><td>7</td><td><b>Stack de herramientas</b></td><td>Captura de leads y email (systeme.io / MailerLite u otro), formulario de auditorías, hosting de la masterclass</td><td>Lerruii</td></tr>
+    <tr><td>8</td><td><b>Idioma del claim de casos</b></td><td>Acordar exactamente qué cifras propias se muestran públicamente (capturas de AdSense sí/no, montos sí/no) — coherencia total entre los 3</td><td>Lerruii</td></tr>
+  </table>
+  </div>
+  <div class="callout ok"><b>Siguiente paso inmediato:</b> agendar la reunión de decisiones esta semana. Cada dueño llega con su propuesta preparada. Al cerrar la reunión, la semana 1 del cap. 08 arranca automáticamente.</div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="kicker">Fin del documento</span>
+    Playbook maestro v2 · Preparado para el equipo Lerruii · Bingus · Johan — Julio 2026. Documento vivo: se actualiza tras cada retrospectiva mensual con los números reales del cap. 10.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var scrub=document.getElementById('scrub');
+  var links=document.querySelectorAll('nav a');
+  var secs=[].map.call(links,function(a){return document.querySelector(a.getAttribute('href'))});
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+    scrub.style.width=p+'%';
+    var idx=0;
+    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<120)idx=i;}
+    links.forEach(function(a,i){a.classList.toggle('on',i===idx)});
+    var on=document.querySelector('nav a.on');
+    if(on)on.scrollIntoView({block:'nearest',inline:'center',behavior:'auto'});
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
